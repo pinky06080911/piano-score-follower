@@ -4,10 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#f3f0e8" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="Cadence" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <link rel="manifest" href="./manifest.webmanifest" />
   <title>Cadence — Piano score follower</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -37,8 +33,8 @@
         <div class="section-rule"></div>
         <div class="panel-heading repeat-heading"><div><span class="step-kicker">02 / ROUTE</span><h2>Repeat passage</h2></div><span class="repeat-glyph">↶</span></div>
         <div class="field-grid">
-          <label class="field"><span>Repeat starts at bar</span><input id="repeatStart" inputmode="numeric" type="number" min="1" value="9" /></label>
-          <label class="field"><span>Repeat ends at bar</span><input id="repeatEnd" inputmode="numeric" type="number" min="2" value="16" /></label>
+          <label class="field"><span>Repeat starts at bar</span><input id="repeatStart" inputmode="numeric" type="number" min="1" placeholder="e.g. 9" /></label>
+          <label class="field"><span>Repeat ends at bar</span><input id="repeatEnd" inputmode="numeric" type="number" min="2" placeholder="e.g. 16" /></label>
         </div>
         <label class="field full-field"><span>Second time through</span>
           <select id="endingMode">
@@ -47,7 +43,7 @@
             <option value="straight">Skip the repeat · continue straight</option>
           </select>
         </label>
-        <div class="route-note" id="routeNote"><span>↳</span><span>Bars 9–16 repeat once, then continue at the 2nd ending.</span></div>
+        <div class="route-note" id="routeNote"><span>↳</span><span>No repeat bars set; the route will play straight through.</span></div>
         <button class="text-button" id="addRepeat" type="button"><span>＋</span> Add another repeat section</button>
 
         <div class="section-rule lower-rule"></div>
@@ -66,19 +62,34 @@
               <div class="instrument-label">Piano</div><div class="clef">𝄞</div><div class="staff"><div class="bar-number">1</div><div class="key-signature">C</div><span class="note n1">♩</span><span class="note n2">♪</span><span class="note n3">♩</span><span class="note n4">♪</span><span class="note n5">♩</span><span class="note n6">♪</span><div class="measure-label">1 — 8</div></div>
               <div class="staff lower-staff"><div class="clef bass">𝄢</div><span class="bass-note b1">𝅝</span><span class="bass-note b2">𝅝</span><span class="bass-note b3">𝅝</span><span class="bass-note b4">𝅝</span></div>
             </div>
-            <div class="repeat-marker" id="repeatMarker"><span>𝄆</span><span class="repeat-bracket"></span><span>𝄇</span><em>repeat bars 9–16</em></div>
+            <div class="repeat-marker" id="repeatMarker"><span>𝄆</span><span class="repeat-bracket"></span><span>𝄇</span><em id="repeatMarkerLabel">repeat bars</em></div>
             <div class="score-system" data-measure="9">
               <div class="clef">𝄞</div><div class="staff"><div class="bar-number">9</div><span class="note n2">♪</span><span class="note n4">♩</span><span class="note n6">♪</span><span class="note n1">♩</span><span class="note n3">♪</span><span class="note n5">♩</span><div class="measure-label">9 — 16</div></div>
               <div class="staff lower-staff"><div class="clef bass">𝄢</div><span class="bass-note b2">𝅝</span><span class="bass-note b4">𝅝</span><span class="bass-note b1">𝅝</span><span class="bass-note b3">𝅝</span></div>
             </div>
-            <div class="ending-row"><span class="ending-box first-ending">1.</span><span class="ending-box second-ending">2.</span><span class="ending-caption">Choose what happens on the repeat</span></div>
+            <div class="ending-row" id="endingRow"><span class="ending-box first-ending">1.</span><span class="ending-box second-ending">2.</span><span class="ending-caption">Choose what happens on the repeat</span></div>
             <div class="score-system" data-measure="17">
               <div class="clef">𝄞</div><div class="staff"><div class="bar-number">17</div><span class="note n3">♩</span><span class="note n5">♪</span><span class="note n1">♩</span><span class="note n4">♪</span><span class="note n2">♩</span><span class="note n6">♪</span><div class="measure-label">17 — 24</div></div>
               <div class="staff lower-staff"><div class="clef bass">𝄢</div><span class="bass-note b3">𝅝</span><span class="bass-note b1">𝅝</span><span class="bass-note b4">𝅝</span><span class="bass-note b2">𝅝</span></div>
             </div>
             <div class="score-footer">24 <span>·</span></div>
           </div>
-          <div class="pdf-frame-wrap hidden" id="pdfFrameWrap"><iframe id="pdfFrame" title="Uploaded score PDF"></iframe></div>
+                    <div class="pdf-frame-wrap hidden" id="pdfFrameWrap">
+            <div class="pdf-controls" aria-label="PDF controls">
+              <div class="pdf-page-controls">
+                <button class="pdf-control-button" id="pdfPrev" type="button" aria-label="Previous page">‹</button>
+                <label><input id="pdfPageInput" type="number" min="1" value="1" aria-label="PDF page number" /> <span>/ <b id="pdfPageCount">—</b></span></label>
+                <button class="pdf-control-button" id="pdfNext" type="button" aria-label="Next page">›</button>
+              </div>
+              <div class="pdf-zoom-controls">
+                <button class="pdf-control-button" id="pdfZoomOut" type="button" aria-label="Zoom out">−</button>
+                <button class="pdf-fit-button" id="pdfFit" type="button">Fit page</button>
+                <button class="pdf-control-button" id="pdfZoomIn" type="button" aria-label="Zoom in">＋</button>
+              </div>
+            </div>
+            <div class="pdf-status hidden" id="pdfStatus" role="status"></div>
+            <div class="pdf-viewport" id="pdfViewport"><canvas id="pdfCanvas" aria-label="PDF score page"></canvas></div>
+          </div>
           <div class="playhead" id="playhead"><span></span><small id="playheadLabel">BAR 1</small></div>
         </div>
         <div class="player">
@@ -94,4 +105,6 @@
   <script src="app.js"></script>
 </body>
 </html>
+
+
 
