@@ -1,22 +1,26 @@
-# Cadence Piano Score Follower
+# Cadence — piano score follower prototype
 
-A tablet-friendly prototype for setting piano score repeat routes and previewing a practice path.
+A tablet-friendly first slice for the piano score-following app idea.
 
-## Try it on iPad
+## Try it
 
-After GitHub Pages finishes its first deployment, open:
+Open the hosted page on iPad Safari: https://pinky06080911.github.io/piano-score-follower/
 
-`https://pinky06080911.github.io/piano-score-follower/`
+Choose a PDF from Files. The viewer opens each page fitted to the screen; use the page arrows/number to navigate, the plus/minus buttons to zoom, and Fit page to return to the full page. The PDF stays in the browser and is not sent to a server.
 
-In Safari, choose **Share → Add to Home Screen** if you want an app-like shortcut.
+Set repeat start and end bars if the song has a repeat. Leave both fields blank if it has no repeat. Choose the second-pass route, then use Play to preview the route sequence.
+
+In Safari, choose Share → Add to Home Screen for an app-like shortcut.
 
 ## Included
 
-- Load a PDF from the iPad Files app; the PDF remains in that browser session.
-- Set a repeat start and end bar.
-- Choose the second-pass route: skip to the second ending, repeat the first ending, or play straight through.
-- Preview the route with a practice transport.
+- Responsive practice layout for tablet and phone.
+- PDF page viewer with fit-to-page, zoom, and page navigation.
+- Repeat bar settings with a blank state for songs with no repeat.
+- Second-pass choices: skip to the second ending, repeat the first ending, or play straight through.
+- Route preview transport with speed and seeking.
 
-## Current limits
+## Prototype boundary
 
-This is a route-preview prototype. It does not yet recognize piano notes from the microphone or MIDI, read repeat signs from a PDF, or synchronize scrolling inside the PDF viewer.
+The transport previews the bar route on a timer. It does not yet recognize piano notes from the microphone or MIDI, identify repeat notation in PDFs, or synchronize scrolling inside the PDF viewer. PDF rendering uses PDF.js loaded on demand from jsDelivr; the PDF itself remains local to the browser session.
+
