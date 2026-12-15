@@ -1,0 +1,9 @@
+{
+  "name": "Cadence Score Follower",
+  "short_name": "Cadence",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f0e8",
+  "theme_color": "#f3f0e8"
+}
